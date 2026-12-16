@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description"
+        content="Second Look: a spot-the-difference atlas of six hand-drawn scenes, sixty quiet lies, three modes, streaks, hints and a magnifier lens.">
+  <meta name="theme-color" content="#141126">
+  <title>Second Look — a spot-the-difference atlas</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+
+  <!-- Brand, score, streak and the persistent atlas best. -->
+  <header id="topbar">
+    <div class="brand">
+      <span class="brand-mark">◎</span>
+      <div>
+        <h1>Second Look</h1>
+        <p>a spot-the-difference atlas · six scenes, sixty quiet lies</p>
+      </div>
+    </div>
+    <div class="top-stats">
+      <div class="stat">
+        <label>Score</label>
+        <strong id="score">0</strong>
+      </div>
+      <div class="stat streak">
+        <label>Streak</label>
+        <strong id="streak">×1.00</strong>
+      </div>
+      <div class="stat">
+        <label>Best atlas</label>
+        <strong id="atlasScore">0</strong>
+      </div>
+      <button id="pauseBtn" class="pill" title="Pause (P)"
+              aria-label="Pause the hunt">❚❚ Pause</button>
+      <button id="mapBtn" class="pill" title="Scene map (M)"
+              aria-label="Open the scene map">▦ Map</button>
+    </div>
+  </header>
+
+  <!-- Scene chapter, found/remaining counter, timer and actions. -->
+  <section id="hud">
+    <div class="hud-left">
+      <div id="chapter">Chapter I · The Quay</div>
+      <h2 id="sceneName">Sunrise Harbor</h2>
+      <p id="sceneBlurb"></p>
+    </div>
+    <div class="hud-center">
+      <div id="counter" aria-live="polite">
+        <span id="foundCount">0</span> found ·
+        <span id="remainCount">8</span> still hiding
+      </div>
+      <div id="pips"></div>
+      <div class="bar-wrap">
+        <div id="progressBar"></div>
+      </div>
+      <div id="message" aria-live="polite">Click a difference on either picture.</div>
+    </div>
+    <div class="hud-right">
+      <div id="timerWrap">
+        <label>Time</label>
+        <strong id="timer">3:00</strong>
+        <div class="bar-wrap thin">
+          <div id="timeBar"></div>
+        </div>
+      </div>
+      <div class="hud-buttons">
+        <button id="hintBtn" class="action hint"
+                aria-label="Spend a hint to glimmer one hiding difference">
+          ✦ Hint <span id="hintCount">3</span>
+        </button>
+        <button id="zoomBtn" class="action" title="Magnifier lens (Z)"
+                aria-label="Toggle the magnifier lens">⌕ Lens</button>
+        <button id="restartBtn" class="action" title="Restart scene (R)"
+                aria-label="Restart this scene">↻ Restart</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- The two pictures: the Original, the versus badge counting what
+       still hides, and the Twin someone retouched. Each panel stacks a
+       painting canvas under an effects canvas for rings and ripples. -->
+  <main id="stage">
+    <figure class="panel" id="panelA">
+      <figcaption>
+        <span class="tag original">ORIGINAL</span>
+        <span class="panel-note">the picture as painted</span>
+      </figcaption>
+      <div class="canvas-wrap">
+        <canvas id="canvasA" width="560" height="420"></canvas>
+        <canvas class="fx" id="fxA" width="560" height="420"></canvas>
+      </div>
+    </figure>
+
+    <div id="versus">
+      <span>vs</span>
+      <div id="versusCount">8<br><small>hiding</small></div>
+    </div>
+
+    <figure class="panel" id="panelB">
+      <figcaption>
+        <span class="tag twin">THE TWIN</span>
+        <span class="panel-note">someone retouched this one…</span>
+      </figcaption>
+      <div class="canvas-wrap">
+        <canvas id="canvasB" width="560" height="420"></canvas>
+        <canvas class="fx" id="fxB" width="560" height="420"></canvas>
+      </div>
+    </figure>
+
+    <div id="lens" hidden></div>
+    <div id="overlay" hidden>
+      <div class="card" id="overlayCard"></div>
+    </div>
+  </main>
+
+  <!-- Difficulty modes, the daily deal, scene nav and key legend. -->
+  <section id="controls">
+    <div class="modes" role="group" aria-label="Difficulty">
+      <button data-mode="casual" class="mode">
+        <b>☕ Casual</b>
+        <span>6 diffs · 5:00 · 4 hints</span>
+      </button>
+      <button data-mode="timed" class="mode active">
+        <b>⏱ Timed</b>
+        <span>8 diffs · 3:00 · −5s misses</span>
+      </button>
+      <button data-mode="expert" class="mode">
+        <b>◆ Expert</b>
+        <span>10 diffs · 2:00 · 1 hint</span>
+      </button>
+      <button id="dailyBtn" class="mode daily">
+        <b>☀ Daily deal</b>
+        <span>today's seeded shuffle</span>
+      </button>
+    </div>
+    <nav id="sceneNav" aria-label="Scenes"></nav>
+    <p class="keys">
+      Mouse: click either panel · Lens follows your cursor when on ·
+      Keyboard: <kbd>←↑↓→</kbd> move reticle, <kbd>Enter</kbd> mark,
+      <kbd>Tab</kbd> switch panel, <kbd>H</kbd> hint, <kbd>Z</kbd> lens,
+      <kbd>P</kbd> pause, <kbd>R</kbd> restart, <kbd>M</kbd> map,
+      <kbd>1–6</kbd> scenes
+    </p>
+  </section>
+
+  <!-- Field notes: every lie ringed so far, named as it was found. -->
+  <section id="foundLog">
+    <h3>Field notes — differences found</h3>
+    <ul id="logList">
+      <li class="empty">Nothing ringed yet. Trust nothing: not the cat, not the clock.</li>
+    </ul>
+  </section>
+
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
